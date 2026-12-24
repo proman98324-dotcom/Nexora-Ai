@@ -1,6 +1,7 @@
 const MODELS = [
-  "gemini-3.8-flash",
-  "gemini-2.5-flash-lite"
+  const MODELS = [
+  "gemini-2.5-flash-lite",
+  "gemini-3.8-flash"
 ];
 
 export default async function handler(req, res) {
