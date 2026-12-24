@@ -12,9 +12,7 @@
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     html, body {
       height: 100%;
       margin: 0;
@@ -37,9 +35,7 @@
       -webkit-overflow-scrolling: touch;
       scroll-behavior: smooth;
     }
-    .chat-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
     .chat-scroll::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.12);
       border-radius: 9999px;
@@ -48,7 +44,6 @@
 </head>
 <body class="cosmic-bg h-[100dvh] flex flex-col overflow-hidden">
 
-  <!-- Header -->
   <header class="shrink-0 relative z-20 flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#0b0b14]/80 backdrop-blur-md">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
@@ -59,54 +54,30 @@
         <p class="text-[11px] text-indigo-300/80 leading-tight" id="active-mode-label">Flash Mode</p>
       </div>
     </div>
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        id="key-btn"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 text-indigo-200 transition"
-      >
-        API Key
-      </button>
-      <button
-        type="button"
-        id="new-chat-btn"
-        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 text-gray-200 transition"
-      >
-        + New Chat
-      </button>
-    </div>
+    <button
+      type="button"
+      id="new-chat-btn"
+      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 text-gray-200 transition"
+    >
+      + New Chat
+    </button>
   </header>
 
-  <!-- Chat Area -->
-  <main id="chat-box" class="flex-1 min-h-0 overflow-y-auto chat-scroll px-4 py-4 space-y-4">
-    <!-- Messages render here -->
-  </main>
+  <main id="chat-box" class="flex-1 min-h-0 overflow-y-auto chat-scroll px-4 py-4 space-y-4"></main>
 
-  <!-- Composer -->
   <footer class="shrink-0 relative z-20 border-t border-white/10 bg-[#0b0b14]/90 backdrop-blur-md px-3 pt-2.5 pb-3">
-    <!-- Mode Selector -->
-    <div class="flex items-center gap-2 mb-2.5 overflow-x-auto no-scrollbar">
-      <button type="button" data-mode="flash" class="mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-600/30 border border-indigo-400/50 text-indigo-100 whitespace-nowrap">
-        Flash
-      </button>
-      <button type="button" data-mode="focus" class="mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">
-        Focus
-      </button>
-      <button type="button" data-mode="research" class="mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">
-        Research
-      </button>
+    <div class="flex items-center gap-2 mb-2.5 overflow-x-auto">
+      <button type="button" data-mode="flash" class="mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-600/30 border border-indigo-400/50 text-indigo-100 whitespace-nowrap">Flash</button>
+      <button type="button" data-mode="focus" class="mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Focus</button>
+      <button type="button" data-mode="research" class="mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Research</button>
     </div>
 
-    <!-- Image Preview -->
     <div id="image-preview-wrap" class="hidden mb-2 flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-2">
       <img id="image-preview" src="" alt="Preview" class="w-12 h-12 object-cover rounded-lg border border-white/10" />
       <span id="image-name" class="text-xs text-gray-300 truncate flex-1"></span>
-      <button type="button" id="remove-image-btn" class="px-2 py-1 text-xs text-red-300 hover:text-red-200 bg-red-500/10 rounded-md">
-        Remove
-      </button>
+      <button type="button" id="remove-image-btn" class="px-2 py-1 text-xs text-red-300 hover:text-red-200 bg-red-500/10 rounded-md">Remove</button>
     </div>
 
-    <!-- Input Row -->
     <div class="flex items-end gap-2">
       <label for="image-input" class="shrink-0 w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 flex items-center justify-center cursor-pointer text-gray-200" title="Attach image">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
@@ -133,20 +104,13 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "nexora_api_key";
-    const MODELS = [
-      "gemini-3.5-flash-lite",
-      "gemini-2.5-flash-lite",
-      "gemini-2.0-flash"
-    ];
-
     let currentMode = "flash";
     let attachedImage = null;
     let isSending = false;
 
     const INITIAL_MESSAGE = {
       role: "assistant",
-      text: "Ready. Kuch puchna ho toh bolo. (Pehli baar upar API Key button se apni key set kar lena.)"
+      text: "Ready. Kuch puchna ho toh bolo."
     };
 
     let messages = [{ ...INITIAL_MESSAGE }];
@@ -154,7 +118,6 @@
     const chatBox = document.getElementById("chat-box");
     const userInput = document.getElementById("user-input");
     const sendBtn = document.getElementById("send-btn");
-    const keyBtn = document.getElementById("key-btn");
     const newChatBtn = document.getElementById("new-chat-btn");
     const activeModeLabel = document.getElementById("active-mode-label");
     const modeButtons = document.querySelectorAll(".mode-btn");
@@ -163,19 +126,6 @@
     const imagePreview = document.getElementById("image-preview");
     const imageName = document.getElementById("image-name");
     const removeImageBtn = document.getElementById("remove-image-btn");
-
-    function getApiKey() {
-      return (localStorage.getItem(STORAGE_KEY) || "").trim();
-    }
-
-    keyBtn.addEventListener("click", () => {
-      const existing = getApiKey();
-      const entered = prompt("Apni Gemini API Key daalo (browser mein save hogi):", existing);
-      if (entered !== null) {
-        localStorage.setItem(STORAGE_KEY, entered.trim());
-        alert(entered.trim() ? "API Key saved." : "API Key cleared.");
-      }
-    });
 
     function escapeHtml(str) {
       return str
@@ -208,4 +158,154 @@
 
         if (msg.imageUrl) {
           const img = document.createElement("img");
-          img.src = msg.image
+          img.src = msg.imageUrl;
+          img.className = "max-h-48 rounded-xl mb-2 border border-white/10";
+          bubble.appendChild(img);
+        }
+
+        const content = document.createElement("div");
+        content.innerHTML = formatText(msg.text);
+        bubble.appendChild(content);
+
+        wrapper.appendChild(bubble);
+        chatBox.appendChild(wrapper);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const labels = { flash: "Flash Mode", focus: "Focus Mode", research: "Research Mode" };
+      activeModeLabel.textContent = labels[mode] || "Flash Mode";
+      modeButtons.forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? "mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-600/30 border border-indigo-400/50 text-indigo-100 whitespace-nowrap"
+          : "mode-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap";
+      });
+    }
+
+    modeButtons.forEach((btn) => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+
+    newChatBtn.addEventListener("click", () => {
+      messages = [{ ...INITIAL_MESSAGE }];
+      clearImage();
+      renderMessages();
+      userInput.value = "";
+      userInput.style.height = "auto";
+    });
+
+    function clearImage() {
+      attachedImage = null;
+      imageInput.value = "";
+      imagePreviewWrap.classList.add("hidden");
+      imagePreview.src = "";
+      imageName.textContent = "";
+    }
+
+    imageInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        attachedImage = {
+          mimeType: file.type || "image/jpeg",
+          base64: dataUrl.split(",")[1],
+          dataUrl,
+          name: file.name
+        };
+        imagePreview.src = dataUrl;
+        imageName.textContent = file.name;
+        imagePreviewWrap.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removeImageBtn.addEventListener("click", clearImage);
+
+    userInput.addEventListener("input", () => {
+      userInput.style.height = "auto";
+      userInput.style.height = Math.min(userInput.scrollHeight, 128) + "px";
+    });
+
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    async function sendMessage() {
+      if (isSending) return;
+      const text = userInput.value.trim();
+      if (!text && !attachedImage) return;
+
+      isSending = true;
+      sendBtn.disabled = true;
+
+      messages.push({
+        role: "user",
+        text: text || "Analyze this image.",
+        imageUrl: attachedImage?.dataUrl || null,
+        imageData: attachedImage ? { mimeType: attachedImage.mimeType, base64: attachedImage.base64 } : null
+      });
+
+      userInput.value = "";
+      userInput.style.height = "auto";
+      clearImage();
+
+      const thinkingIndex = messages.push({ role: "assistant", text: "Thinking..." }) - 1;
+      renderMessages();
+
+      const modeInstruction =
+        currentMode === "focus"
+          ? "Give concise, sharp, step-by-step technical answers."
+          : currentMode === "research"
+          ? "Give well-structured, detailed, balanced explanations."
+          : "Be fast, clear, friendly, and match the user's language (Hinglish or English).";
+
+      const systemInstruction = {
+        parts: [{
+          text: `You are Nexora AI, a minimalist and helpful AI assistant. Never say you are Gemini or Google Gemini. If asked your name or identity, always say you are Nexora AI. ${modeInstruction}`
+        }]
+      };
+
+      const historyContents = messages
+        .slice(0, thinkingIndex)
+        .filter((m) => m.role === "user" || (m.role === "assistant" && m.text !== INITIAL_MESSAGE.text))
+        .slice(-12)
+        .map((m) => {
+          const parts = [{ text: m.text }];
+          if (m.imageData) {
+            parts.push({
+              inlineData: { mimeType: m.imageData.mimeType, data: m.imageData.base64 }
+            });
+          }
+          return { role: m.role === "assistant" ? "model" : "user", parts };
+        });
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ systemInstruction, contents: historyContents })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+        messages[thinkingIndex].text = data.text || "No response.";
+      } catch (err) {
+        messages[thinkingIndex].text = `Error: ${err.message || "Request failed."}`;
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        renderMessages();
+      }
+    }
+
+    renderMessages();
+  </script>
+</body>
+</html>
